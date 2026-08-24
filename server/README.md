@@ -10,14 +10,15 @@ the server on its own.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:OPENROUTER_API_KEY = "sk-or-..."
+copy .env.example .env
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-`--host 0.0.0.0` matters. Bound to localhost, the board cannot reach it.
+Before starting: open `.env` and paste your OpenRouter key over the
+placeholder. (An `OPENROUTER_API_KEY` environment variable also works and
+wins over the file.) Never hardcode the key.
 
-The key is read from the environment first, then from a gitignored `.env` beside
-these files. Never hardcode it.
+`--host 0.0.0.0` matters. Bound to localhost, the board cannot reach it.
 
 ## Files
 
@@ -94,10 +95,6 @@ Gemini does occasionally invent a box for something that isn't there, so check
 
 ## Things worth knowing
 
-- **Frames arrive rotated.** The camera is mounted on its side, so `locate.py`
-  turns each frame a quarter turn anticlockwise *before* the model sees it —
-  which is why the box, the zone and the saved captures all come back upright.
-  `ROTATE_QUARTER_TURNS = 0` if you ever mount the camera level.
 - **Reasoning is disabled** in the API call. Gemini 2.5 thinks by default and
   OpenRouter passes that through; locating an object doesn't need a chain of
   thought, and turning it off saves seconds per call.

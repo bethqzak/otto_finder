@@ -258,8 +258,7 @@ async def say_endpoint(
     return Response(content=pcm, media_type="application/octet-stream")
 
 
-# Captures are saved already uprighted and annotated, so the page just shows
-# them. Polling beats a push channel here: it is a page-load's worth of code,
+# Captures are saved already annotated, so the page just shows them. Polling beats a push channel here: it is a page-load's worth of code,
 # and it survives server restarts without either side noticing.
 PAGE = """<!doctype html>
 <html lang="en">

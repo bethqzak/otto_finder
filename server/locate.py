@@ -42,13 +42,6 @@ CLIENT = httpx.Client(timeout=TIMEOUT_S)
 CAPTURES_DIR = Path(__file__).parent / "captures"
 LOG_PATH = CAPTURES_DIR / "requests.jsonl"
 
-# The camera is mounted on its side, so frames arrive rotated 90° clockwise.
-# Upright them here, before the model sees them - then box_2d, zone and the
-# annotated capture all come back in upright coordinates and the board's
-# left/right decisions match the room, and the saved captures (which the web
-# page shows) are upright too. Set to 0 if the camera is ever remounted level.
-ROTATE_QUARTER_TURNS = 1  # anticlockwise
-
 PROMPT_TEXT = """The audio contains a request like "where is the [object]".
 1. Transcribe the audio and identify the requested object.
 2. Locate that object in the image.
@@ -214,13 +207,6 @@ def locate(
 ) -> dict[str, Any]:
     """Full round trip: call the model, convert coordinates, save, log."""
     image = Image.open(io.BytesIO(image_bytes))
-    if ROTATE_QUARTER_TURNS:
-        for _ in range(ROTATE_QUARTER_TURNS):
-            image = image.transpose(Image.Transpose.ROTATE_90)
-        # Re-encode so the model receives the uprighted frame, not the original.
-        buffer = io.BytesIO()
-        image.convert("RGB").save(buffer, "JPEG", quality=90)
-        image_bytes = buffer.getvalue()
     width, height = image.size
 
     messages = build_messages(

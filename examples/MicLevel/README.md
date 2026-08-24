@@ -56,9 +56,9 @@ doesn't need PSRAM itself, but leave it on — the camera does.)
   receives ready-made 16-bit samples.
 - **This uses the legacy ESP-IDF I2S driver** (`driver/i2s.h`) — written on
   ESP32 core 2.0.17, where no alternative existed. On core 3.x it compiles
-  with deprecation warnings but is **untested on 3.x hardware**; if the mic
-  reads silence there, this driver is the first suspect. Run-tested on
-  2.0.17.
+  with deprecation warnings but **audio did not work on 3.x when we tried
+  it**; if the mic reads silence, check your core version in Boards Manager
+  before suspecting the mic. Run-tested on **2.0.17**.
 - **The samples ride on a DC offset** — every reading is shifted a constant
   amount from zero, which is normal for PDM mics. The sketch measures and
   subtracts it; skip that step and quiet rooms look loud.

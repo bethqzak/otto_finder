@@ -1,4 +1,4 @@
-//-- Updated: 2026-08-24 22:58
+//-- Updated: 2026-08-24 23:46
 //----------------------------------------------------------------
 //-- Object finder - the complete robot
 //-- The complete loop. Record 3s of audio, capture a frame, POST both. One
@@ -304,13 +304,11 @@ body{max-width:1200px}
 #cam{order:0;width:42%;margin:0;position:sticky;top:10px}
 #panel{order:1;flex:1}
 }
-/* The camera is mounted on its side, so the frame is shown given a quarter
-turn anticlockwise, matching the turn the server gives it before analysis -
-which is why the box coordinates land correctly on this rotated view. The wrap
-is portrait (the 4:3 frame turned), and the img is laid out at 4/3 the wrap's
-width so that once rotated it fills the wrap exactly. */
-#wrap{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:8px;background:#16213e}
-img{position:absolute;top:50%;left:50%;width:133.333%;transform:translate(-50%,-50%) rotate(-90deg)}
+/* The wrap matches the camera's 4:3 frame, and the box overlay is placed in
+percentages of the analysed frame - same shape, so it lands on the image with
+no extra maths. */
+#wrap{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#16213e}
+img{display:block;width:100%}
 #box{position:absolute;border:3px solid #e94560;border-radius:2px;display:none}
 #tag{position:absolute;top:-22px;left:-3px;background:#e94560;color:#fff;font-size:12px;font-weight:bold;padding:2px 6px;border-radius:4px;white-space:nowrap;line-height:1.4}
 .row{display:flex;gap:6px;margin:8px 0}
@@ -864,8 +862,8 @@ void setupCamera() {
   config.pixel_format = PIXFORMAT_JPEG;
   config.grab_mode = CAMERA_GRAB_LATEST;
   // XGA for the stills (finds, voice commands): one notch up from SVGA for a
-  // sharper box, still 4:3 so the rotated web views and the zone maths are
-  // untouched. Hunts drop to VGA per sweep frame - see setFrameSize().
+  // sharper box, still 4:3 so the web view and the zone maths are untouched.
+  // Hunts drop to VGA per sweep frame - see setFrameSize().
   config.frame_size = FRAMESIZE_XGA;
   config.jpeg_quality = 12;
   config.fb_count = 2;
@@ -879,12 +877,11 @@ void setupCamera() {
   }
   logLine("[CAM] init OK (XGA, quality 12)");
 
-  // The sensor delivers its (sideways) frames vertically flipped, which after
-  // the server's 90° anticlockwise upright turns into a horizontal mirror:
-  // objects on Otto's left landed on the right of the frame, so zone - and
-  // every left/right decision built on it - came out swapped, and the web
-  // views showed a mirrored room. Flipping at the sensor fixes the model's
-  // input, the saved captures and the live page in one place.
+  // Without this flip, objects on Otto's left landed on the right of the
+  // frame, so zone - and every left/right decision built on it - came out
+  // swapped, and the web views showed a mirrored room. Flipping at the sensor
+  // fixes the model's input, the saved captures and the live page in one
+  // place.
   sensor_t *s = esp_camera_sensor_get();
   if (s) s->set_vflip(s, 1);
 

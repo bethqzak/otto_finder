@@ -84,18 +84,38 @@ thing.
 
 ## Quick start
 
-### 1. Server
+### 1. Get the repo
+
+Shell blocks in this README are **PowerShell** (Start menu → type
+`powershell`; not the old Command Prompt). On a Mac the equivalent folder is
+`~/Documents/Arduino/libraries` and the venv's Python is `.venv/bin/python`.
+
+Clone into your Arduino libraries folder — the same copy serves as the
+Arduino library and the server:
 
 ```powershell
-cd server
+cd $env:USERPROFILE\Documents\Arduino\libraries
+git clone https://github.com/bethqzak/otto_finder.git
+```
+
+### 2. Server
+
+```powershell
+cd $env:USERPROFILE\Documents\Arduino\libraries\otto_finder\server
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:OPENROUTER_API_KEY = "sk-or-..."
+copy .env.example .env
+```
+
+Open the new `.env` in any editor and paste your [OpenRouter](https://openrouter.ai)
+key over the placeholder — `.env` is gitignored, so the key never lands in a
+commit. Then start the server:
+
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-`--host 0.0.0.0` matters — bound to localhost, the board cannot reach it. The
-key comes from the environment or a gitignored `server/.env`; never hardcode it.
+`--host 0.0.0.0` matters — bound to localhost, the board cannot reach it.
 
 Prove the vision half before touching hardware:
 
@@ -106,26 +126,33 @@ Prove the vision half before touching hardware:
 That writes an annotated frame to `captures/`. Open `http://localhost:8000/`
 while Otto is running to watch captures live.
 
-### 2. Firmware
+### 3. Firmware
 
-Clone the repo into your Arduino libraries folder and restart the IDE — the
-sketches appear under **File → Examples → OttoFinder**:
+Restart the IDE so it finds the clone — the sketches appear under
+**File → Examples → OttoFinder**.
+
+In Boards Manager (**Tools → Board → Boards Manager**):
+
+- **esp32 by Espressif Systems 2.0.17** — pick the version in the dropdown;
+  audio broke on core 3.x when we tried it.
+
+In Library Manager (**Sketch → Include Library → Manage Libraries**):
+
+- **`ESP32Servo` 3.0.9 exactly** — never update: from 3.1.x servos three and
+  four's pins carry copies of servos one and two's signals while their own
+  commands go nowhere, see [OTTO_LIB_CHANGES.md §5](OTTO_LIB_CHANGES.md).
+- `LiquidCrystal_PCF8574` 2.x
+- `ArduinoJson` 7.x
+
+Then the board settings:
+
+- **Tools → Board → esp32 → XIAO_ESP32S3**
+- **Tools → PSRAM → OPI PSRAM** — the camera cannot start without it, and the
+  error never mentions memory.
+- **Tools → USB CDC On Boot → Enabled**
 
 ```powershell
-cd $env:USERPROFILE\Documents\Arduino\libraries
-git clone https://github.com/bethqzak/otto_finder.git
-```
-
-Install **esp32 by Espressif Systems** in Boards Manager, and in Library
-Manager: **`ESP32Servo` 3.0.9 exactly** (never update — from 3.1.x servos
-three and four's pins carry copies of servos one and two's signals while their
-own commands go nowhere, see
-[OTTO_LIB_CHANGES.md §5](OTTO_LIB_CHANGES.md)), `LiquidCrystal_PCF8574` 2.x,
-`ArduinoJson` 7.x. Board **XIAO_ESP32S3**, with **PSRAM = OPI PSRAM** (the
-camera cannot start without it — and the error never mentions memory) and
-**USB CDC On Boot = Enabled**.
-
-```powershell
+cd $env:USERPROFILE\Documents\Arduino\libraries\otto_finder
 copy src\wifi_config.example.h src\wifi_config.h
 ```
 

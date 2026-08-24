@@ -54,8 +54,11 @@ of the box:
 3. Install **esp32 by Espressif Systems** (not "Arduino ESP32 Boards"). It's
    a big download.
 
-Any recent version compiles this repo. The robot's flashed firmware was
-hardware-tested on **2.0.17**; 3.x compiles too, with an audio caveat in the
+Version: **2.0.17** is the safe choice — everything in this repo was
+hardware-tested on it. Pick it from the version dropdown next to the Install
+button. The latest (3.x) compiles and you can try it, but audio broke on 3.x
+when we tried it — if anything misbehaves, especially sound, come back here
+and install 2.0.17 before debugging further. Details in the
 [quirks](#9-quirks-and-gotchas).
 
 ## 4. Install the libraries
@@ -77,6 +80,9 @@ The speaker, microphone and camera need no library installs — their drivers
 ship inside the ESP32 board package.
 
 ## 5. Install this repo as a library
+
+Open **PowerShell** (Start menu → type `powershell`; not "Command Prompt",
+which can't read `$env:` paths) and run:
 
 ```powershell
 cd $env:USERPROFILE\Documents\Arduino\libraries
@@ -167,10 +173,10 @@ them.
 piezo tricks don't apply: the DAC and PDM mic both speak I2S, driven by
 `driver/i2s.h` from the board package. It's the *legacy* ESP-IDF driver
 because this code was written on core 2.0.17. On core 3.x it's deprecated but
-present: it compiles (ignore the warnings) but audio is **not hardware-tested
-on 3.x** — if sound misbehaves there, suspect this first; installing core
-2.0.17 in Boards Manager is the known-good fallback. The modern replacement
-is `ESP_I2S`.
+present: it compiles (ignore the warnings) but **audio did not work on 3.x
+when we tried it**. If sound misbehaves, check which esp32 version you have
+installed (**Tools → Board → Boards Manager**) *before* touching the wiring —
+core **2.0.17** is the known-good. The modern replacement is `ESP_I2S`.
 
 **PSRAM ships turned off.** Tools → PSRAM → OPI PSRAM, or the camera fails at
 init with an error that never says "memory".

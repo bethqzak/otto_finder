@@ -68,6 +68,7 @@ None to install — the I2S driver ships inside the ESP32 board package.
 | Symptom | Usual cause |
 |---|---|
 | silence | amp has no 5V, or BCK/LCK/DIN on the wrong pads |
+| silence, wiring triple-checked | ESP32 core version — audio needs core **2.0.17**, not 3.x. Check **Tools → Board → Boards Manager**; see [TUTORIAL.md §9](../../TUTORIAL.md#9-quirks-and-gotchas) |
 | hiss or buzz, no notes | clocks running but data not landing — two of BCK/LCK/DIN swapped |
 | harsh, distorted notes | too loud for the supply — lower `AMPLITUDE` in the sketch |
 | crackle that changes when you wiggle wires | a bad solder joint on the **analogue** side. Check those joints first, not the code — an intermittent amp input sounds exactly like a software fault and isn't |
@@ -86,8 +87,10 @@ crackle. Scrape and tin the wire ends properly.
   and let the DAC do its thing.
 - **This uses the legacy ESP-IDF I2S driver** (`driver/i2s.h`), because the
   code was written on ESP32 core 2.0.17 where no alternative existed. On
-  core 3.x it's deprecated-but-present: compiles with warnings, but audio is
-  **untested on 3.x hardware**. All audio here was run-tested on 2.0.17.
+  core 3.x it's deprecated-but-present: it compiles with warnings, but
+  **audio did not work on 3.x when we tried it**. All audio here was
+  run-tested on **2.0.17** — check your core version in Boards Manager
+  before blaming the wiring.
 - **Quieter on battery is normal.** The 5V pad is USB-fed, so on battery the
   amp runs from the 3.7V cell — roughly half the speaker power. Resist
   turning `AMPLITUDE` up to compensate; a marginal supply gives you crackle,

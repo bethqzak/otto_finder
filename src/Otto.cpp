@@ -214,7 +214,7 @@ void Otto::turn(float steps, int periodMs, int dir) {
   //-- Big swing on the same-side hip, weak swing on the other. This is the
   //-- stock assignment and it is correct for this chassis: a 2 Aug build that
   //-- flipped it was calibrated while the server still mirrored the camera
-  //-- frames, and once the rotation was fixed that build observably turned
+  //-- frames, and once the mirroring was fixed that build observably turned
   //-- left when told RIGHT.
   if (dir == LEFT) {
     amplitude[SERVO_LEFT_LEG] = gaitHipSwing;
