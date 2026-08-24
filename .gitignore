@@ -1,0 +1,16 @@
+src/wifi_config.h
+
+# personal editor config
+.vscode/
+
+# object finder server
+server/.env
+.env
+server/.venv
+server/captures
+server/__pycache__
+__pycache__
+*.pyc
+
+server/phrases
+.claude/

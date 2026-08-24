@@ -1,0 +1,54 @@
+#######################################
+# Syntax colouring for the Arduino IDE
+# Fields are separated by a single TAB.
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+Otto	KEYWORD1
+Oscillator	KEYWORD1
+
+#######################################
+# Methods and functions (KEYWORD2)
+#######################################
+
+init	KEYWORD2
+attachServos	KEYWORD2
+detachServos	KEYWORD2
+setTrims	KEYWORD2
+setInvert	KEYWORD2
+setGait	KEYWORD2
+setTurnBias	KEYWORD2
+moveServos	KEYWORD2
+moveSingleServo	KEYWORD2
+home	KEYWORD2
+isResting	KEYWORD2
+walk	KEYWORD2
+turn	KEYWORD2
+jump	KEYWORD2
+bend	KEYWORD2
+shakeLeg	KEYWORD2
+updown	KEYWORD2
+swing	KEYWORD2
+tiptoeSwing	KEYWORD2
+jitter	KEYWORD2
+ascendingTurn	KEYWORD2
+moonwalker	KEYWORD2
+crusaito	KEYWORD2
+flapping	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+FORWARD	LITERAL1
+BACKWARD	LITERAL1
+LEFT	LITERAL1
+RIGHT	LITERAL1
+SERVO_LEFT_LEG	LITERAL1
+SERVO_RIGHT_LEG	LITERAL1
+SERVO_LEFT_FOOT	LITERAL1
+SERVO_RIGHT_FOOT	LITERAL1
+SERVO_COUNT	LITERAL1
