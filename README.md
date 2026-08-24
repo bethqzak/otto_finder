@@ -33,6 +33,10 @@ runs before anything stacks on top, and never flash the finder before
 `OttoLegsCalibrate` has set the trims. New to the XIAO or the Arduino IDE
 entirely? [TUTORIAL.md](TUTORIAL.md) starts from zero.
 
+There's also a zero-code detour: [ON_DEVICE_AI.md](ON_DEVICE_AI.md) runs a
+vision model *on the board itself* with Seeed's SenseCraft — no server, no
+sketch, deployed from the browser in about fifteen minutes.
+
 ## How it works
 
 ```text
