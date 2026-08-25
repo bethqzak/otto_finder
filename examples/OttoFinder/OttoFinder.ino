@@ -1,4 +1,4 @@
-//-- Updated: 2026-08-24 23:46
+//-- Updated: 2026-08-25 08:47
 //----------------------------------------------------------------
 //-- Object finder - the complete robot
 //-- The complete loop. Record 3s of audio, capture a frame, POST both. One
@@ -44,14 +44,10 @@
 #include "esp_camera.h"
 #include "esp_wifi.h"
 #include "face.h"
+// WIFI_SSID, WIFI_PASS, SERVER_HOST and SERVER_PORT all live in
+// src/wifi_config.h - if the include below fails, you haven't made it yet:
+// copy src/wifi_config.example.h to src/wifi_config.h and fill it in.
 #include "wifi_config.h"
-
-#ifndef SERVER_HOST
-#define SERVER_HOST "192.168.1.128"
-#endif
-#ifndef SERVER_PORT
-#define SERVER_PORT 8000
-#endif
 
 // The OpenRouter round trip is 2-5s, sometimes more. Allow plenty.
 #define HTTP_TIMEOUT_MS 30000
